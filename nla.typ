@@ -178,9 +178,9 @@ $
 
 We introduce an SPD matrix $P^(-1)$ and we solve
 $
-  P^(-1/2) A P^(-1/2) vv(z) = P^(-1/2) vv(b)
+  P^(-1/2) A P^(-1/2) vv(y) = P^(-1/2) vv(b)
 $
-Then $vv(x) = P^(-1/2) vv(z)$.
+where $vv(y) = P^(1/2) vv(x)$, so $vv(x) = P^(-1/2) vv(y)$.
 
 We try to chose $P$ such that $kappa(P^(-1/2) A P^(-1/2)) << kappa(A)$.
 
@@ -312,7 +312,7 @@ $
 
 Now let $P != I$
 $
-  A vv(x) = vv(p) ==> P^(-1/2) A P^(-1/2) vv(y) = P^(-1/2) vv(b) quad "with" vv(y) = P^(1/2) vv(x)
+  A vv(x) = vv(b) ==> P^(-1/2) A P^(-1/2) vv(y) = P^(-1/2) vv(b) quad "with" vv(y) = P^(1/2) vv(x)
 $
 where the bound for the error is
 

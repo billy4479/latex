@@ -4,21 +4,7 @@
   titleString: "Parallel Computing, Part 2",
   author: "Giacomo Ellero",
   date: "A.Y. 2026/2027",
-  toc: false,
-  nameInFooter: false,
-  bigHeading: false,
-  margin: (x: 20mm, y: 22mm),
 )
-
-#set document(title: "Parallel Computing, Part 2", author: "Giacomo Ellero")
-#set par(justify: false, spacing: 0.9em)
-#show raw: set text(size: 12pt)
-#set math.equation(numbering: none)
-
-_From the PRAM model in `pc.typ` to real programs: find what can run together, express it correctly,
-then check whether it actually runs faster._
-
-#outline(title: [Topics], depth: 1)
 
 = Designing parallel algorithms
 

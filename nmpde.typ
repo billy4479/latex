@@ -1384,6 +1384,17 @@ Some common simplifications are:
 
 === Static Stokes
 
+This is the easier problem
+$
+  cases(
+    - nu laplace va(u) + grad p = va(f) wide & va(x) in Omega,
+    div va(u) = 0,
+    va(u) = va(phi) wide & va(x) in Gamma_D,
+    mu pdv(va(u), n) - p va(n) wide & va(x) in Gamma_N
+  )
+$
+which does not depend on time and assumes $va(u)$ small.
+
 Let $V$ be the velocity space and $Q$ be the pressure space.
 
 $
@@ -1408,17 +1419,35 @@ TODO: something missing here
 $
   cases(
     display(
-      nu integral_Omega - grad u grad v dd(x)
+      underbrace(nu integral_Omega - grad u grad v dd(x), a(u, v))
       - integral_(Gamma_D) nu pdv(u, n) v dd(x)
-      - integral_(Gamma_N) psi v dd(x)
-      + integral_Omega grad p v dd(x) = f v
+      + underbrace(integral_Omega grad p v dd(x), b(v, p))
+      = underbrace(
+        f v
+        + integral_(Gamma_N) psi v dd(x), F(v)
+      )
     ) wide & forall v in V,
-    display(integral_Omega div u q dd(x) = 0) wide & forall q in Q
+    display(integral_Omega (div u) q dd(x) = 0) wide & forall q in Q
   )
 $
 and take $v = 0$ on $Gamma_D$
 
-This gives us
+This gives us, using lifting $va(u) = tilde(va(u)) + R va(phi)$
+$
+  cases(
+    a(tilde(u) + R phi, v) + b(v, p) = F(v),
+    -b(tilde(u) + R phi, q) = 0
+  )
+$
+or, by simplifying notation,
+$
+  cases(
+    a(u, v) + b(v, p) = F(v),
+    -b(u, q) = G(q)
+  )
+$
+
+The domains of out $v$ and $q$ are
 $
   cases(
     V = {v in {H^1 (Omega)}^d : evaluated(v)_(Gamma_D) = 0},
@@ -1426,10 +1455,171 @@ $
       cases(
         L^2 (Omega) wide & "if" Gamma_N != varnothing,
         display(
-          L^2_0 (Omega) = {q in L^2 (Omega) : integral_Omega q dd(x) = 0} wide &
-          "if" Gamma_D = partial Omega
+          L^2_0 (Omega) = {q in L^2 (Omega) : integral_Omega q dd(x) = 0} wide & "if" Gamma_D = partial Omega
         )
       )
     )
   )
 $
+where the norms are
+$
+  cases(
+    display(norm(dot)_V = norm(dot)_(H^1 (Omega)^d)),
+    display(norm(dot)_Q = norm(dot)_(L^2 (Omega)))
+  )
+$
+
+This is really a generic problem called *saddle-point problem*: this model is what we end up when we
+have a problem with constraints. In this example, our constraint is $div u = 0$ i.e.
+incompressibility of the fluid.
+
+When we have a constraint we always have a Lagrange multiplier, in this case pressure $p$ is our
+Lagrange multiplier, which also turns out to have a physical meaning.
+
+=== Subspaces
+
+Take
+$
+  cases(
+    V_h subset V wide & dim V_H = N_h,
+    Q_h subset Q wide & dim Q_H = M_h,
+  )
+$
+
+This gives us the finite elements approximation:
+$
+  cases(
+    "Find" u_h in V_h\, p_h in Q_h "s.t.",
+    a(u_h, v_h) + b(v_h, p_h) = F(v_h) wide & forall v_h in V_h,
+    -b(u, q) = G(q) wide & forall q_h in Q_h
+  )
+$
+
+We consider the basis of our subspaces ${phi_i}^(N_h)_(i = 1)$ basis of $V_h$ and
+${psi_k}^(M_h)_(k = 1)$ basis of $Q_h$. This means we can write
+$
+  cases(
+    u_h (x) = sum_i u_i phi_i (x),
+    p_h (x) = sum_k p_k psi_k (x)
+  )
+$
+And by substituting into the problem and using linearity we get
+$
+  cases(
+    sum_i u_i a(psi_i, psi_m) + sum_k p_k b(phi_m, psi_k) = F(phi_m) wide & m = 1\, ...\, N_h,
+    sum_i u_i b(phi_i, psi_n) = G(psi_n) wide & n = 1\, ...\, M_h
+  )
+$
+or
+$
+       & cases(
+           A va(u) + B va(p) = va(F),
+           B^T va(u) = va(G)
+         ) \
+  <==> & underbrace(mat(A, B; B^T, 0), K)
+         underbrace((va(u), va(p)), va(w))
+         = underbrace(vec(va(f), va(g)), va(H)) \
+  <==> & K va(w) = va(H)
+$
+
+=== Well-posedness
+
+We want to show that
+- $exists !$ a solution to the weak problem
+- The solution is stable: $norm(va(u)_h)_V, norm(p_h)_Q$ are bounded $forall h$
+- Convergence: $norm(u - u_h)_V --> 0$ and $norm(p - p_h)_Q --> 0$ as $h -> 0$
+
+#theorem(title: [Brezzi])[
+  If
+  - $a$ is cohercive: $exists alpha > 0$ such that $a(v_h, v_h) >= alpha norm(v_h)^2_V$ for all
+    $v_h in V_h$
+  - $a$ is continuous: $exists gamma > 0$ such that
+    $abs(a(u_h, v_h)) <= gamma norm(u_h)_V norm(v_h)_V$ for all $u_h, v_h in V_h$
+  - $b$ is continuous: $exists delta > 0$ such that
+    $abs(b(v_h, q_h)) <= gamma norm(v_h)_V norm(q_h)_Q$ for all $v_h in V_h$ and for all
+    $q_h in Q_h$
+  - $b$ is LBB: $exists beta > 0$ such that $forall q_h in Q_h, med exists v_h in V_h$ such that
+    $b(v_h, q_h) >= beta norm(v_h)_V norm(q_h)_Q$
+
+  Then there exists an unique solution, and
+  $
+    cases(
+      norm(u_h)_V <= 1/alpha norm(va(F))_V,
+      norm(p_h)_Q <= 1/beta (1 + gamma/alpha) C(norm(F)_V, norm(G)_Q)
+    )
+  $
+
+  Moreover
+  $
+    cases(
+      display(
+        norm(u - u_h)_V <= C(alpha, beta, gamma, delta) inf_(v_h in V_h) norm(u - v_h)_V
+        + delta/alpha inf_(q_h in Q_h) norm(p - q_h)_Q
+      ),
+      display(
+        norm(p - p_h)_Q <= overline(C)(alpha, beta, gamma, delta) inf_(v_h in V_h) norm(u - u_h)_V
+        + overline(overline(C))(alpha, beta, gamma, delta) inf_(q_h in Q_h) norm(p - q_h)_Q
+      )
+    )
+  $
+]
+#proof[Skip.]
+
+#proposition(title: [Continuity and coercivity of $a$])[
+  In static Stokes, $a$ is continuous and cohercive.
+]
+#proof[
+  We have seen this before, TODO: link to right proof
+]
+
+#proposition(title: [Continuity of $b$])[
+  In static Stokes, $b$ is continuous.
+]
+#proof[
+  $
+    abs(b(v, q)) & = abs(integral_Omega q div v) \
+                 & <= norm(q)_(L^2 (Omega)) norm(div v)_(L^2 (Omega)) \
+  $
+  but
+  $
+    abs(div(v))^2 & = abs(sum^d_(i = 1) pdv(v_i, x_i))^2 \
+                  & <= d sum^d_(i = 1) abs(pdv(v_i, x_i))^2 \
+                  & <=d norm(grad v)_(L^2 (Omega))^2 \
+                  & <= d norm(v)_V
+  $
+  giving
+  $
+    abs(b(v, q)) <= sqrt(d) norm(grad v)_V norm(q)_Q
+  $
+  as desired.
+]
+
+#definition(title: [Taylor-Hood Elements])[
+  Let $PP^r$ be the space of polynomials of degree $r$.
+  $
+    cases(
+      display(
+        V_h = {v_h in [C^0 (overline(Omega))]^d, evaluated(v_h)_k in [PP^(r+1) (k)]^d quad forall k in tau_h}
+      ),
+      display(
+        Q_h = {q_h in C^0 (overline(Omega)), evaluated(q_h)_k in PP^r (k) quad forall k in tau_h}
+      )
+    )
+  $
+]
+
+#proposition(title: [LBB])[
+  In static Stokes on Taylor-Hood elements has that $b$ is LBB.
+]
+#proof[
+
+  #lemma[
+    The statement is equivalent to
+    $
+      exists beta >= 0 wide inf_(q_h in Q_h) sup_(v_h in V_h)
+      (b(v_h, q_h))/(norm(v_h)_(H^1 (Omega)^d) norm(q_h)_(L^2 (Omega))) >= beta
+    $
+  ]
+
+
+]

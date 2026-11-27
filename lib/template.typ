@@ -7,7 +7,7 @@
   toc: true,
   header: true,
   nameInFooter: true,
-  font: "Google Sans",
+  font: "Libertinus Serif",
   fontSize: 14pt,
   margin: (x: 2em, y: 4em),
   bigHeading: true,

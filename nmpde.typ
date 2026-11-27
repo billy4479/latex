@@ -8,7 +8,6 @@
   titleString: "Numerical Methods for Partial Differential Equations",
   author: "Giacomo Ellero",
   date: "A.Y. 2026/2027",
-  font: "",
 )
 
 #show: thm-init

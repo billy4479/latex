@@ -8,7 +8,6 @@
   titleString: "Numerical Linear Algebra",
   author: "Giacomo Ellero",
   date: "A.Y. 2026/2027",
-  font: "",
 )
 
 #show: thm-init
@@ -19,8 +18,8 @@
 
 = Preliminaries
 
-We note $vv(x)$ a vector in $RR^n$, with $vv(0), vv(1)$ being the all zero and all 1 vectors,
-while $vv(e)_i$ are the vectors which form the canonical basis of $RR^n$.
+We note $vv(x)$ a vector in $RR^n$, with $vv(0), vv(1)$ being the all zero and all 1 vectors, while
+$vv(e)_i$ are the vectors which form the canonical basis of $RR^n$.
 
 Recall that a matrix is *nilpotent* if $exists k in NN$ such that $bold(A)^k = bold(0)$.
 
@@ -45,8 +44,8 @@ $
 for $A$ non-singular, $P$ a permutation, $U$ upper triangular, $L$ unit lower triangular.
 
 == Cholesky decomposition
-If $A$ is symmetric and positive definite ($vv(x)^T A vv(x) > 0 forall vv(x) != vv(0)$), then it can be decomposed
-by
+If $A$ is symmetric and positive definite ($vv(x)^T A vv(x) > 0 forall vv(x) != vv(0)$), then it can
+be decomposed by
 $
   A = L^T L
 $
@@ -64,8 +63,8 @@ where $Q$ is orthogonal and $R$ is upper triangular.
 
 Never compute it unless triangular, in which case $det(A)$ is the product of the diagonal.
 
-Use LU factorization to compute determinant: $det(A) = plus.minus det(U)$ (since $L$ is unit).
-The $plus.minus$ comes from the permutation matrix.
+Use LU factorization to compute determinant: $det(A) = plus.minus det(U)$ (since $L$ is unit). The
+$plus.minus$ comes from the permutation matrix.
 
 == Sparse matrices
 
@@ -87,7 +86,8 @@ for us: usually these methods are $bigO(n^3)$ and do not preserve the sparsity o
 We therefore introduce iterative methods.
 
 #definition(title: "Iterative method")[
-  This is a method to compute a sequence $vv(x)^((1)), ..., vv(x)^((k))$ starting from $vv(x)^((0))$ such that
+  This is a method to compute a sequence $vv(x)^((1)), ..., vv(x)^((k))$ starting from $vv(x)^((0))$
+  such that
   $
     lim_(k -> oo) vv(x)^((k)) = vv(x)
   $
@@ -125,10 +125,10 @@ For convergence to hold we want the norm of the error to go to zero as $k -> oo$
 gives
 $
   norm(vv(e)^(k + 1)) & = norm(vv(x) - vv(x)^(k + 1)) \
-                  & = norm(vv(x) - B vv(x)^(k) - vv(f)) \
-                  & = norm(vv(x) - B vv(x)^(k) - (I - B)vv(x)) \
-                  & = norm(B vv(e)^((k))) \
-                  & <= norm(B) norm(vv(e)^((k)))
+                      & = norm(vv(x) - B vv(x)^(k) - vv(f)) \
+                      & = norm(vv(x) - B vv(x)^(k) - (I - B)vv(x)) \
+                      & = norm(B vv(e)^((k))) \
+                      & <= norm(B) norm(vv(e)^((k)))
 $
 Therefore, for the error to go to zero we need $norm(B) < 1$. This is a sufficient condition for
 convergence.
@@ -150,8 +150,8 @@ necessary and sufficient condition for convergence.
 
 === Stopping criterion
 
-Ideally we want to stop when $norm(vv(x) - vv(x)^((k)))/norm(vv(x)) <= epsilon$, however we don't know the true
-solution $vv(x)$.
+Ideally we want to stop when $norm(vv(x) - vv(x)^((k)))/norm(vv(x)) <= epsilon$, however we don't
+know the true solution $vv(x)$.
 
 #definition(title: "Condition number")[
   Given a matrix $A$, its condition number is defined as
@@ -187,8 +187,8 @@ We try to chose $P$ such that $kappa(P^(-1/2) A P^(-1/2)) << kappa(A)$.
 $
   vv(x)^((k + 1)) = vv(x)^((k)) + P^(-1) vv(r)^((k))
 $
-where $vv(r)^((k)) = vv(b) - A vv(x)^((k))$ and $P$ is the preconditioner of the residual. In practice we never
-invert $P$, we solve for $P vv(z)^((k)) = vv(r)^((k))$.
+where $vv(r)^((k)) = vv(b) - A vv(x)^((k))$ and $P$ is the preconditioner of the residual. In
+practice we never invert $P$, we solve for $P vv(z)^((k)) = vv(r)^((k))$.
 
 We can also write this in matrix form:
 $
@@ -198,8 +198,8 @@ This also preserves sparsity.
 
 == Richardson method
 
-$P^(-1) vv(r)^((k))$ gives us the direction of the residual. We can however also add some coefficients
-$alpha_k$ which give us the magnitude of this direction vector.
+$P^(-1) vv(r)^((k))$ gives us the direction of the residual. We can however also add some
+coefficients $alpha_k$ which give us the magnitude of this direction vector.
 
 This is called Richardson method. In particular if $alpha_k = alpha forall k$ this is the static
 variant, otherwise that's the dynamic version. In particular, if $A$ is SPD (symmetric and positive
@@ -211,8 +211,8 @@ We want
 $
   B alpha = I - alpha P^(-1) A
 $
-such that the spectral radius of $B alpha$ is smaller than $1$. The role of $alpha$ is to push
-back the eigenvalues towards $0$.
+such that the spectral radius of $B alpha$ is smaller than $1$. The role of $alpha$ is to push back
+the eigenvalues towards $0$.
 
 #theorem(title: [$P = I, A "SPD"$])[
   The method converges if and only if
@@ -248,18 +248,20 @@ back the eigenvalues towards $0$.
 ]
 
 #remark[
-  Let $A, B^(-1)$ be SPD matrices. Then $B^(-1/2) A B^(-1/2)$ is also SPD, and $B^(-1) A$
-  (which is similar to it) has real positive eigenvalues.
+  Let $A, B^(-1)$ be SPD matrices. Then $B^(-1/2) A B^(-1/2)$ is also SPD, and $B^(-1) A$ (which is
+  similar to it) has real positive eigenvalues.
 ]
 
 
 This means that in @thm:rich-P-spd the eigenvalues of $P^(-1) A$ are real and positive, so
-$lambda_"max"$ is well-defined. Note that we do not want to compute eigenvalues: this is a non-linear
-problem, which is very expensive to solve, especially because we are starting from a linear problem.
+$lambda_"max"$ is well-defined. Note that we do not want to compute eigenvalues: this is a
+non-linear problem, which is very expensive to solve, especially because we are starting from a
+linear problem.
 
-We can now exploit the fact that $A$ is SPD. This means that $Phi(vv(y)) = 1/2 vv(y)^T A vv(y) - vv(y)^T vv(b)$ (call it
-the _energy function_) is convex, and the unique minimum is given by $grad Phi(vv(y)) = vv(0) = A vv(y) - vv(b)$,
-which is the solution of our system.
+We can now exploit the fact that $A$ is SPD. This means that
+$Phi(vv(y)) = 1/2 vv(y)^T A vv(y) - vv(y)^T vv(b)$ (call it the _energy function_) is convex, and
+the unique minimum is given by $grad Phi(vv(y)) = vv(0) = A vv(y) - vv(b)$, which is the solution of
+our system.
 
 This means that we want to set the residual to
 $
@@ -274,9 +276,9 @@ $
   vv(x)^((k + 1)) = vv(x)^((k)) - alpha_k grad Phi(vv(x)^((k)))
 $
 
-To compute $alpha_k$ we can just expand $Phi(vv(x)^((k + 1)))$ and look at it as a function of $alpha_k$
-and looking for its minimizer. Doing the algebra, we find out that $Phi(vv(x)^((k + 1)))$ is a 1
-dimensional parabola in $alpha_k$, which is trivial to minimize.
+To compute $alpha_k$ we can just expand $Phi(vv(x)^((k + 1)))$ and look at it as a function of
+$alpha_k$ and looking for its minimizer. Doing the algebra, we find out that $Phi(vv(x)^((k + 1)))$
+is a 1 dimensional parabola in $alpha_k$, which is trivial to minimize.
 
 This gives us
 $
@@ -350,8 +352,8 @@ assumption and see what we can get.
 This relaxation comes from the idea that maybe I can look at the previous residuals.
 
 #definition(title: [$A$-orthogonal])[
-  Let $A$ be a SPD matrix and $vv(d)^((0)), ..., vv(d)^((k)) in RR^n$. We say that $vv(d)^((k+1))$ is
-  $A$-orthogonal (or $A$-conjugate) to all the previous directions if
+  Let $A$ be a SPD matrix and $vv(d)^((0)), ..., vv(d)^((k)) in RR^n$. We say that $vv(d)^((k+1))$
+  is $A$-orthogonal (or $A$-conjugate) to all the previous directions if
   $
     (vv(d)^((k+1)), vv(d)^((j)))_A := (vv(d)^((k+1)))^T A vv(d)^((j)) = 0 quad forall j <= k
   $
@@ -372,10 +374,11 @@ preceding one, leading to a zig-zag pattern.
 This also has the advantage that $vv(d)^((k))$ form a basis of $RR^n$, which means that the method
 converges in at most $n$ steps.
 
-The problem is then reframed as "finding iteratively a basis of $RR^n$ in order to represent $vv(x)$".
+The problem is then reframed as "finding iteratively a basis of $RR^n$ in order to represent
+$vv(x)$".
 
-At each step we need to find $vv(d)^((k+1))$ given the current residuals and the previous direction. The
-next direction is given by
+At each step we need to find $vv(d)^((k+1))$ given the current residuals and the previous direction.
+The next direction is given by
 $
   vv(d)^((k + 1)) = vv(r)^((k + 1)) - beta_k vv(d)^((k))
 $<eq:cg-short-recurrence>
@@ -407,11 +410,14 @@ well.
 
 #proposition[
   Let $A in RR^(n times n)$ be an SPD matrix, choose $vv(x)^((0)) in RR^n$ arbitrarily and compute
-  $vv(r)^((0)) = vv(b) - A vv(x)^((0))$. By running @alg:cg in exact arithmetic, at each $k$, the vectors
-  generated up to $k + 1$ satisfy:
-  + *Full conjugacy of directions*: $(vv(d)^((i)))^T A vv(d)^((j)) = 0$ for all $i != j$ and $i,j <= k+1$.
-  + *Full orthogonality of residuals*: $(vv(r)^((i)))^T vv(r)^((j)) = 0$ for all $i != j$ and $i,j <= k+1$.
-  + *Common growing subspace*: $"span"{vv(d)^((0)), ..., vv(d)^((k+1))} = "span"{vv(r)^((0)), ..., vv(r)^((k+1))}$.
+  $vv(r)^((0)) = vv(b) - A vv(x)^((0))$. By running @alg:cg in exact arithmetic, at each $k$, the
+  vectors generated up to $k + 1$ satisfy:
+  + *Full conjugacy of directions*: $(vv(d)^((i)))^T A vv(d)^((j)) = 0$ for all $i != j$ and
+    $i,j <= k+1$.
+  + *Full orthogonality of residuals*: $(vv(r)^((i)))^T vv(r)^((j)) = 0$ for all $i != j$ and
+    $i,j <= k+1$.
+  + *Common growing subspace*:
+    $"span"{vv(d)^((0)), ..., vv(d)^((k+1))} = "span"{vv(r)^((0)), ..., vv(r)^((k+1))}$.
   + *Short recurrence*: each $vv(d)^((k+1))$ is build only from @eq:cg-short-recurrence, no earlier
     vector needs to be read.
 ]
@@ -419,8 +425,8 @@ well.
 
 #remark[
   These properties hold for plain CG ($P = I$). When $P != I$ they hold in the transformed space:
-  the residuals are orthogonal with respect to $P^(-1)$, i.e. $(vv(r)^((i)))^T P^(-1) vv(r)^((j)) = 0$
-  for all $i != j$.
+  the residuals are orthogonal with respect to $P^(-1)$, i.e.
+  $(vv(r)^((i)))^T P^(-1) vv(r)^((j)) = 0$ for all $i != j$.
 ]
 
 == Krylov space methods
@@ -430,8 +436,8 @@ $
   r^((k+1)) & = vv(b) - A vv(x)^((k + 1)) = vv(b) - A (vv(x)^((k)) + vv(r)^((k))) \
             & = vv(b) - A vv(x)^((k)) - A vv(r)^((k)) = vv(r)^((k)) - A vv(r)^((k))
 $
-Similar arguments can be made for all methods we discussed so far. This means that $vv(r)^((k + 1))$ is
-a linear polynomial of $vv(r)^((k))$.
+Similar arguments can be made for all methods we discussed so far. This means that $vv(r)^((k + 1))$
+is a linear polynomial of $vv(r)^((k))$.
 
 This means we can recursively write each $vv(r)^((k))$. Then the iterates lie in
 $
@@ -466,8 +472,8 @@ where the space spanned by this vectors is a Krylov space.
 ]
 #proof[Skip.]
 
-Given these two lemmas we can conclude that, since the exact solution $vv(x)$ of the system is defined
-as $vv(x) = vv(x)^((0)) + A^(-1) vv(r)^((0))$, we have
+Given these two lemmas we can conclude that, since the exact solution $vv(x)$ of the system is
+defined as $vv(x) = vv(x)^((0)) + A^(-1) vv(r)^((0))$, we have
 $
   vv(x) in vv(x)^((0)) + cal(K)_nu (A, vv(r)^((0)))
 $
@@ -590,7 +596,8 @@ or smallest eigenvalues.
     A vv(v) = lambda vv(v) <==> lambda vv(v)^H vv(v) = vv(v)^H A vv(v) <==> lambda = (vv(v)^H A vv(v))/(vv(v)^H vv(v))
   $
 
-  Note that $vv(v)^H vv(v)$ is the norm of $vv(v)$, therefore always non-zero for a non-zero $vv(v)$.
+  Note that $vv(v)^H vv(v)$ is the norm of $vv(v)$, therefore always non-zero for a non-zero
+  $vv(v)$.
 ]
 
 === Similarity transformations
@@ -666,7 +673,8 @@ interpretation of the eigenvalue problem. We introduce the *power method*.
   $
     vv(x)^((0)) = sum^n_(i = 1) alpha_i vv(v)_i wide "for suitable" alpha_1, ..., alpha_n
   $
-  We need to assume that $alpha_1 != 0$, which is true with probability $1$ for a random $vv(x)^((0))$.
+  We need to assume that $alpha_1 != 0$, which is true with probability $1$ for a random
+  $vv(x)^((0))$.
 
   We first prove this intermediate lemma:
 
@@ -691,15 +699,15 @@ interpretation of the eigenvalue problem. We introduce the *power method*.
     This concludes the proof of the first lemma.
   ]
 
-  From the result of the lemma we decouple $i = 1$ from the sum and pull out $alpha_1 lambda_1^k$ (we
-  can do this since we are assuming that $alpha_1 != 0$).
+  From the result of the lemma we decouple $i = 1$ from the sum and pull out $alpha_1 lambda_1^k$
+  (we can do this since we are assuming that $alpha_1 != 0$).
   $
     A^k vv(x)^((0)) & = alpha_1 lambda_1^k vv(v)_1 + sum^n_(i = 2) alpha_i lambda_i^k vv(v)_i \
-                & = alpha_1 lambda_1^k [ vv(v)_1 + underbrace(
-                      sum^n_(i = 2) alpha_i/alpha_1 (lambda_i/lambda_1)^k vv(v)_i,
-                      := vv(r)^((k))
-                    ) ] \
-                & = alpha_1 lambda_1^k ( vv(v)_1 + vv(r)^((k)))
+                    & = alpha_1 lambda_1^k [ vv(v)_1 + underbrace(
+                          sum^n_(i = 2) alpha_i/alpha_1 (lambda_i/lambda_1)^k vv(v)_i,
+                          := vv(r)^((k))
+                        ) ] \
+                    & = alpha_1 lambda_1^k ( vv(v)_1 + vv(r)^((k)))
   $
   where $vv(r)^((k))$ is the residual.
 
@@ -712,11 +720,11 @@ interpretation of the eigenvalue problem. We introduce the *power method*.
     Since $abs(lambda_i/lambda_1) <= abs(lambda_2 / lambda_1)$ we can write
     $
       norm(vv(r)^((k))) & = norm(sum^n_(i = 2) alpha_i/alpha_1 (lambda_i/lambda_1)^k vv(v)_i) \
-                    & <= abs((lambda_2/lambda_1))^k
-                      sum^n_(i = 2) abs(alpha_i/alpha_1) underbrace(
-                        norm(vv(v)_i), =
-                        1
-                      ) \
+                        & <= abs((lambda_2/lambda_1))^k
+                          sum^n_(i = 2) abs(alpha_i/alpha_1) underbrace(
+                            norm(vv(v)_i), =
+                            1
+                          ) \
     $
     and since $abs(lambda_1) > abs(lambda_2)$ the limit as $k -> oo$ is zero.
   ]
@@ -736,8 +744,8 @@ interpretation of the eigenvalue problem. We introduce the *power method*.
   $
   where the error decays as $bigO(abs(lambda_2/lambda_1)^k)$.
 
-  When we reach the stopping condition $vv(x)^((k))$ is sufficiently close to $vv(v)_1$ that we can use
-  @prop:rayleigh to estimate the eigenvalue. The error also decays as
+  When we reach the stopping condition $vv(x)^((k))$ is sufficiently close to $vv(v)_1$ that we can
+  use @prop:rayleigh to estimate the eigenvalue. The error also decays as
   $bigO(abs(lambda_2/lambda_1)^k)$.
 ]
 
@@ -746,8 +754,8 @@ interpretation of the eigenvalue problem. We introduce the *power method*.
 Assume now we have computed the largest eigenvalue $lambda_1$ and we want to compute the next
 largest $lambda_2$.
 
-To do so, we want to find a similarity transformation $S$ which satisfies $S vv(v)_1 = alpha vv(e)_1$, where
-$vv(e)_1$ is the first element of the canonical basis, such that
+To do so, we want to find a similarity transformation $S$ which satisfies
+$S vv(v)_1 = alpha vv(e)_1$, where $vv(e)_1$ is the first element of the canonical basis, such that
 $
   S A S^(-1) = mat(lambda_1, vv(b)^T; 0, B)
 $
@@ -798,12 +806,11 @@ $
 then, the eigenvalues of $M_mu$ satisfy
 $
   M_mu vv(w) = xi vv(w) & <==> (A - mu I) vv(w) = xi vv(w) \
-                & <==> A vv(w) = (mu + xi) vv(w)
+                        & <==> A vv(w) = (mu + xi) vv(w)
 $
 
 This means that the eigenvalue closest to $mu$ is the eigenvalue of $M_mu$ with smallest modulus, we
-can compute
-it by using the inverse power method (with shift).
+can compute it by using the inverse power method (with shift).
 
 The convergence rate is given by
 $
@@ -828,8 +835,8 @@ Gram-Schmidt to create an orthogonal matrix derived from the columns of $A$, how
 not always stable, we will see some methods to mitigate this.
 
 The QR factorization could be *full* or *partial*:
-- In the full QR factorization $Q in RR^(m times m)$ is a full orthogonal matrix and $R in RR^(m times n)$
-  is an upper trapezoidal matrix.
+- In the full QR factorization $Q in RR^(m times m)$ is a full orthogonal matrix and
+  $R in RR^(m times n)$ is an upper trapezoidal matrix.
 - In the partial one, we note that $R$ is padded with zero-rows in the lower part, therefore the
   last columns of $Q$ are useless. We therefore only compute $hat(Q) in RR^(m times n)$ and
   $hat(R) in RR^(n times n)$ which is an upper triangular matrix.
@@ -849,7 +856,8 @@ The QR factorization could be *full* or *partial*:
     + Let $vv(w)_j <- vv(a)_j$.
     + *For* $i = 1, ..., j-1$:
       + *If* `Modified GS`:
-        + Let $r_(i, j) <- vv(q)_i^H vv(w)_j$, this is more numerically stable and yields the same results.
+        + Let $r_(i, j) <- vv(q)_i^H vv(w)_j$, this is more numerically stable and yields the same
+          results.
       + *Else*:
         + Let $r_(i, j) <- vv(q)_i^H vv(a)_j$.
       + *End*
@@ -928,7 +936,8 @@ $
   ) "is tri-diagonal"
 $
 
-It can be proven that this decomposition exists and is unique given the first column $vv(q)_1$ of $Q$.
+It can be proven that this decomposition exists and is unique given the first column $vv(q)_1$ of
+$Q$.
 
 The decomposition is obtained by imposing $A Q = Q T$ column by column:
 $
@@ -976,28 +985,28 @@ stop way before.
 In this kind of systems the matrices are high and thin, i.e. the number of rows is much larger than
 the number of columns.
 
-An example of this kind of matrix is *linear or polynomial regressions*: we have a lot of samples but
-only two parameters.
+An example of this kind of matrix is *linear or polynomial regressions*: we have a lot of samples
+but only two parameters.
 
 In these systems we will never be able to have zero residuals, however the goal for a regression is
 to minimize them as much as possible in the least square.
 
 === Minimizing the residual
 
-Let the residual be $vv(r) = vv(b) - A vv(x)$. If the residual is the minimum in the least square sense, then it
-is orthogonal to the image of $A$. We can impose this condition by setting $A^T vv(r) = vv(0)$ and
-substituting $vv(r)$ we get
+Let the residual be $vv(r) = vv(b) - A vv(x)$. If the residual is the minimum in the least square
+sense, then it is orthogonal to the image of $A$. We can impose this condition by setting
+$A^T vv(r) = vv(0)$ and substituting $vv(r)$ we get
 $
   A^T A vv(x) = A^T vv(b)
 $
 
 The same result can be obtained analytically: let $Phi(vv(x)) = norm(vv(b) - A vv(x))^2$, then
 $
-     min_x Phi(vv(x)) & <==> grad Phi(vv(x)) = vv(0) \
-      grad Phi(vv(x)) & = grad (vv(b) - A vv(x))^T (vv(b) - A vv(x)) \
-                  & = grad (vv(b)^T vv(b) - vv(b)^T A vv(x) - vv(x)^T A^T vv(b) + vv(x)^T A^T A vv(x)) \
-                  & = - 2 A^T vv(b) + 2 A^T A vv(x) \
-                  & = 2 A^T A vv(x) - 2 A^T vv(b) \
+  min_x Phi(vv(x)) & <==> grad Phi(vv(x)) = vv(0) \
+  grad Phi(vv(x)) & = grad (vv(b) - A vv(x))^T (vv(b) - A vv(x)) \
+  & = grad (vv(b)^T vv(b) - vv(b)^T A vv(x) - vv(x)^T A^T vv(b) + vv(x)^T A^T A vv(x)) \
+  & = - 2 A^T vv(b) + 2 A^T A vv(x) \
+  & = 2 A^T A vv(x) - 2 A^T vv(b) \
   grad Phi(vv(x)) = vv(0) & <==> A^T A vv(x) = A^T vv(b)
 $
 
@@ -1006,9 +1015,9 @@ $
 ]
 #proof[
   We want to show that $vv(x)^T A^T A vv(x) > 0$ for all $vv(x) in RR^n without {vv(0)}$. But
-  $vv(x)^T A^T A vv(x) = norm(A vv(x))^2$, so that, if $A$ has full rank, $A vv(x) != vv(0)$ for all $vv(x) != vv(0)$. By the
-  properties of the norm we have $norm(vv(y)) > 0$ for all $vv(y) != vv(0)$, showing that $A^T A$ is positive
-  definite.
+  $vv(x)^T A^T A vv(x) = norm(A vv(x))^2$, so that, if $A$ has full rank, $A vv(x) != vv(0)$ for all
+  $vv(x) != vv(0)$. By the properties of the norm we have $norm(vv(y)) > 0$ for all
+  $vv(y) != vv(0)$, showing that $A^T A$ is positive definite.
 
   Symmetry is just $(A^T A)^T = A^T (A^T)^T = A^T A$.
 ]
@@ -1026,24 +1035,24 @@ Instead of computing $A^T A$ we try to transform $A$. The best candidate is to u
 matrices, since $norm(Q^T (A vv(x) - vv(b)))^2 = norm(A vv(x) - vv(b))^2$.
 
 #theorem[
-  Let $vv(x)^* = hat(R)^(-1) hat(Q)^T vv(b)$. Then $vv(x)^*$ is the solution to the system in the least squares
-  sense. The minimum value is $Phi(vv(x)^*) = sum_(i = n + 1)^m [(Q^T vv(b))_i]^2$.
+  Let $vv(x)^* = hat(R)^(-1) hat(Q)^T vv(b)$. Then $vv(x)^*$ is the solution to the system in the
+  least squares sense. The minimum value is $Phi(vv(x)^*) = sum_(i = n + 1)^m [(Q^T vv(b))_i]^2$.
 ]
 
 #proof[
   Compute the QR decomposition of $A$: $A = Q R$.
   $
     norm(A vv(x) - vv(b))^2 & = norm(Q^T ( A vv(x) - vv(b)))^2 \
-                    & = norm(Q^T (Q R vv(x) - vv(b)))^2 \
-                    & = norm(Q^T Q R vv(x) - Q^T vv(b))^2 \
-                    & = norm(R vv(x) - Q^T vv(b))^2 \
-                    & = norm(hat(R) vv(x) - hat(Q)^T vv(b))^2 + sum_(i = n + 1)^m [(Q^T vv(b))_i]^2
+    & = norm(Q^T (Q R vv(x) - vv(b)))^2 \
+    & = norm(Q^T Q R vv(x) - Q^T vv(b))^2 \
+    & = norm(R vv(x) - Q^T vv(b))^2 \
+    & = norm(hat(R) vv(x) - hat(Q)^T vv(b))^2 + sum_(i = n + 1)^m [(Q^T vv(b))_i]^2
   $
   In the last step we split $Q$ and $R$ in their reduced forms: indeed $R$ is zero after $n$, so
   that all those terms cancel, while the terms involving $Q$ can be brought out into their own term.
 
-  We note that the tail elements do not involve $vv(x)$, so there is nothing we can do about them, we
-  are left with minimizing $norm(hat(R) vv(x) - hat(Q)^T vv(b))$. This happens when
+  We note that the tail elements do not involve $vv(x)$, so there is nothing we can do about them,
+  we are left with minimizing $norm(hat(R) vv(x) - hat(Q)^T vv(b))$. This happens when
   $hat(R) vv(x) = hat(Q)^T vv(b) <==> vv(x) = hat(R)^(-1) hat(Q)^T vv(b)$ as stated.
 ]
 
@@ -1101,18 +1110,18 @@ this gives us a concrete orthonormal basis of the image and the kernel of $A$.
   Start by a change of variable: define $vv(w) := V^T vv(x)$ so that $vv(x) = V vv(w)$. Then
   $
     norm(A vv(x) - vv(b))^2 & = norm(A V vv(w) - vv(b))^2 \
-                    & = norm(U Sigma V^T V vv(w) - vv(b))^2 \
-                    & = norm(U Sigma vv(w) - vv(b))^2 \
-                    & = norm(Sigma vv(w) - U^T vv(b))^2 \
+                            & = norm(U Sigma V^T V vv(w) - vv(b))^2 \
+                            & = norm(U Sigma vv(w) - vv(b))^2 \
+                            & = norm(Sigma vv(w) - U^T vv(b))^2 \
   $
   Now we split the norm in the components before $r$ and after $r$:
   $
     norm(Sigma vv(w) - U^T vv(b))^2 & = sum^r_(i = 1) [sigma_i w_i - (U^T vv(b))_i]^2
-                              + sum^m_(i = r+1) [(U^T vv(b))_i]^2
+                                      + sum^m_(i = r+1) [(U^T vv(b))_i]^2
   $
-  Since $sigma_i > 0$ when $i <= r$ we get that $w_i = (U^T vv(b))_i / sigma_i$ for all $i <= r$. For
-  $i > r$ we can choose $w_i$ freely, but minimizing the norm tells us that they should all be set
-  to zero.
+  Since $sigma_i > 0$ when $i <= r$ we get that $w_i = (U^T vv(b))_i / sigma_i$ for all $i <= r$.
+  For $i > r$ we can choose $w_i$ freely, but minimizing the norm tells us that they should all be
+  set to zero.
 
   This gives $vv(w)^* = Sigma^dagger U^T vv(b)$, meaning
   $
@@ -1135,8 +1144,8 @@ $
 (where $h$ is the grid spacing, more on that later) and use it to correct the solution.
 
 This is particularly useful for using the weighted Jacobi method to solve differential equations.
-After one iteration the error updates as $vv(e)^((k+1))_h = B vv(e)^((k))_h$ for some $B$ we don't really
-care about right now. In this case the error can be described as the combination of multiple
+After one iteration the error updates as $vv(e)^((k+1))_h = B vv(e)^((k))_h$ for some $B$ we don't
+really care about right now. In this case the error can be described as the combination of multiple
 oscillatory modes. This method is good at removing modes which oscillate very fast, while it takes a
 long time to converge when the modes look almost flat.
 
@@ -1283,8 +1292,8 @@ within $Omega_2$.
 We continue to refine the solution in $Omega_1$ and $Omega_2$ using the current best estimation of
 the solution available in the other domain.
 
-This is called *multiplicative Schwarz method* it chooses to use the best approximation available
-in spite of parallelism.
+This is called *multiplicative Schwarz method* it chooses to use the best approximation available in
+spite of parallelism.
 
 Another possibility is the *additive Schwarz method* which computes the solution of all subdomains
 in parallel, trading parallelism for less accurate iterations.
@@ -1293,8 +1302,9 @@ in parallel, trading parallelism for less accurate iterations.
 
 This idea can be used to construct very effective preconditioners.
 
-Consider the linear system $A vv(x) = vv(b)$. Split $A$ in subdomains $A = union.big_i A_i$, then $R_i$ is
-the *extraction operator* where $R_i vv(x)$ is the elements of $vv(x)$ which belong to subdomain $i$.
+Consider the linear system $A vv(x) = vv(b)$. Split $A$ in subdomains $A = union.big_i A_i$, then
+$R_i$ is the *extraction operator* where $R_i vv(x)$ is the elements of $vv(x)$ which belong to
+subdomain $i$.
 
 #algorithm(title: [Additive Schwarz preconditioner])[
   + Use some iterative solver to get a residual $vv(r)^((k)) = vv(b) - A vv(x)^((k))$.

@@ -29,6 +29,7 @@
       documents = [
         "nla"
         "pc"
+        "pc-part2"
         "nmpde"
         "bigliettini"
       ];

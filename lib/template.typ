@@ -9,6 +9,7 @@
   nameInFooter: true,
   font: "Google Sans",
   fontSize: 14pt,
+  margin: (x: 2em, y: 4em),
   bigHeading: true,
   pageBreaksAfterHeadings: false,
   horizontalInlineFractions: true,
@@ -27,7 +28,7 @@
   import "@preview/hydra:0.6.2": hydra
   set page(
     paper: "a4",
-    margin: (x: 2em, y: 4em),
+    margin: margin,
     numbering: "1 of 1",
     header: context {
       if (here().page() != 1 and header) {

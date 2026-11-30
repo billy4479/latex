@@ -1379,11 +1379,9 @@ Some common simplifications are:
   Stokes version.
 - Do both at the same time.
 
-== Weak formulation
+== Weak formulation of Static Stokes
 
-=== Static Stokes
-
-This is the easier problem
+We will focus on Static Stokes, defined as
 $
   cases(
     - nu laplace va(u) + grad p = va(f) wide & va(x) in Omega,
@@ -1392,7 +1390,10 @@ $
     mu pdv(va(u), n) - p va(n) wide & va(x) in Gamma_N
   )
 $
-which does not depend on time and assumes $va(u)$ small.
+which, compared to the general problem, does not depend on time and assumes $va(u)$ small.
+
+We could also see the Generalized Stokes problem, where we add a $sigma u$ term in the first
+equation, however this results in the same weak formulation.
 
 Let $V$ be the velocity space and $Q$ be the pressure space.
 
@@ -1515,11 +1516,11 @@ $
            A va(u) + B va(p) = va(F),
            B^T va(u) = va(G)
          ) \
-  <==> & underbrace(mat(A, B; B^T, 0), K)
+  <==> & underbrace(mat(A, B^T; B, 0), K)
          underbrace((va(u), va(p)), va(w))
          = underbrace(vec(va(f), va(g)), va(H)) \
   <==> & K va(w) = va(H)
-$
+$<eq:algebraic-stokes>
 
 === Well-posedness
 
@@ -1540,7 +1541,7 @@ We want to show that
   - $b$ is LBB: $exists beta > 0$ such that $forall q_h in Q_h, med exists v_h in V_h$ such that
     $b(v_h, q_h) >= beta norm(v_h)_V norm(q_h)_Q$
 
-  Then there exists an unique solution, and
+  Then there exists an unique solution, which is stable
   $
     cases(
       norm(u_h)_V <= 1/alpha norm(va(F))_V,
@@ -1548,7 +1549,7 @@ We want to show that
     )
   $
 
-  Moreover
+  Moreover it converges as
   $
     cases(
       display(
@@ -1593,6 +1594,39 @@ We want to show that
   as desired.
 ]
 
+=== LBB condition
+
+In general, to choose spaces $V_h$ and $Q_h$ we can look within
+$
+  cases(
+    V_h = {v_h in V : evaluated(v_h)_K in [PP^r_C (K)]^d quad forall k in tau_h} wide & r>=1,
+    Q_h = {q_h in Q : evaluated(q_h)_K in [PP^s (K)]^d quad forall k in tau_h}wide & s >= 0,
+  )
+$
+Where $PP^r_C$ is the set of continuous polynomials of degree $r$, note that we do not enforce
+continuity in $Q_h$.
+
+Some of these combinations satisfy LBB, some don't.
+
+#example[
+  Let $r = 1$ and $s = 0$ on a triangular mesh. This means that, the velocity will be linear on the
+  vertices and the pressure will be the value at the center of the triangle.
+
+  This does NOT satisfy LBB, not even on a quadrilateral mesh.
+]
+
+#example[
+  Let $r = 2$ and $s = 0$.
+
+  This does satisfy LBB, on both triangular and quadrilateral meshes.
+]
+
+#example[
+  Let $r = 1$ and $s = 1$. We now have a continuous pressure.
+
+  This does NOT satisfy LBB, on neither triangular or quadrilateral meshes.
+]
+
 #definition(title: [Taylor-Hood Elements])[
   Let $PP^r$ be the space of polynomials of degree $r$.
   $
@@ -1607,18 +1641,150 @@ We want to show that
   $
 ]
 
-#proposition(title: [LBB])[
-  In static Stokes on Taylor-Hood elements has that $b$ is LBB.
+#example[
+  Taylor-Hood elements are LBB.
+]
+
+
+#lemma[
+  LBB condition is equivalent to
+  $
+    exists beta >= 0 wide inf_(q_h in Q_h) sup_(v_h in V_h)
+    (b(v_h, q_h))/(norm(v_h)_(H^1 (Omega)^d) norm(q_h)_(L^2 (Omega))) >= beta
+  $
+]
+
+=== Study of the algebraic form
+
+The algebraic form of Stokes problem is @eq:algebraic-stokes.
+
+We know that since $a$ is coercive, then $A$ is positive definite. This in turns means that $A$ is
+invertible.
+
+We can therefore write
+$
+  va(u) = A^(-1) (va(F) - B^T va(p))
+$
+and replace it in the second equation
+$
+      & B A^(-1) (va(F) - B^T va(p)) = va(G) \
+  ==> & underbrace(B A^(-1) B^T, S) va(p) =
+        underbrace(B A^(-1) va(F) - va(G), va(H)) \
+  ==> & S va(p) = va(H)
+$
+where $va(H)$ is a given vector. This means that if $S$ is non-singular, we have an unique $va(p)$
+and an unique $va(q)$.
+
+We now need to understand if $S$ is indeed non-singular.
+
+#proposition(title: [Non-singularity of $S$])[
+  Define $S = B A^(-1) B^T$. $S$ is non-singular iff $B^T$ is full-rank.
 ]
 #proof[
+  We try to prove that $S$ is either positive definite or negative definite, which gives us that $S$
+  is non singular.
 
-  #lemma[
-    The statement is equivalent to
-    $
-      exists beta >= 0 wide inf_(q_h in Q_h) sup_(v_h in V_h)
-      (b(v_h, q_h))/(norm(v_h)_(H^1 (Omega)^d) norm(q_h)_(L^2 (Omega))) >= beta
-    $
-  ]
+  $S$ is non-singular if $S va(p) = va(0) ==> va(p) = va(0)$. Multiply both sides by an arbitrary
+  $va(q)$.
 
+  $
+    (B A^(-1) B^T va(p), va(q)) = va(0)
+  $
+  We now take $va(q) = va(p)$:
+  $
+    (B A^(-1) B^T va(p), va(p))
+    = (A^(-1) B^T va(p), B^T va(p))
+    = (A^(-1) va(w), va(w))
+  $
+  but we know that $A$ is non-singular so we can conclude that
+  $
+    (A^(-1) va(w), va(w)) = 0 <==> va(w) = 0
+  $
 
+  We are left with
+  $
+    B^T va(p) = va(0) ==> va(p) = va(0)
+  $
+  this holds iff $ker(B^T) = varnothing$ or, equivalently, $B^T$ is full rank.
 ]
+
+#theorem[
+  LBB holds if and only if $B^T$ is full rank.
+]
+#proof[
+  We prove this by contrapositive: LBB is violated iff $B^T$ is rank deficient.
+
+  Start by writing not-LBB:
+  $
+    forall p>0 quad exists q_h^* in Q_h "s.t." forall v_h in V_h : b(v_h, q_h)
+    < beta norm(v_h)_V norm(q_h^*)_Q
+  $
+
+  Take $-v_h$
+  $
+        & b(- v_h, q_h) < beta norm(v_h)_V norm(q_h^*)_Q \
+    ==> & - b(v_h, q_h) < beta norm(v_h)_V norm(q_h^*)_Q
+  $
+  but this implies that, combined with the $+v_h$ condition, we have
+  $
+    b(v_h, q_h^*) = 0 wide forall v_h in V_h
+  $
+
+  This means we found a $q_h^* in ker(B^T)$ which is non-zero.
+]
+
+== Weak formulation of Navier-Stokes
+
+$
+  cases(
+    pdv(va(u), t) - mu laplace va(u) + (va(u) dot.op grad) va(u) + grad p = va(f),
+    div(va(u)) = 0
+  )
+$
+
+Proceed as usual
+$
+    & integral_Omega pdv(va(u), t) va(v)
+      + integral_Omega mu grad va(u) va(v)
+      - integral_(partial Omega) mu pdv(u, n) va(v) \
+  + & integral_Omega (va(u) dot.op grad) va(u) va(v)
+      + integral_Omega p div(va(v))
+      + integral_(partial Omega) va(v) dot.op va(n) p \
+  = & integral_Omega va(f) va(v)
+$
+and
+$
+  integral_Omega div va(u) q = 0
+$
+
+Set $v = 0$ on $Gamma_D$
+
+We get
+$
+  cases(
+    integral_Omega pdv(va(u), t) va(v) + a(va(u), va(v)) + integral_Omega (va(u) grad) va(u) va(v)
+    = F(va(v)) wide & forall va(v) in V = [H^1_(Gamma_D) (Omega)]^d,
+    b(va(u), q) = 0 wide & forall q in Q = cases(L^2 (Omega), L^2_0 (Omega))
+  )
+$
+
+We can then approximate as usual by adding $h$ everywhere.
+
+Note that the term
+$
+  integral_Omega (va(u) grad) va(u) va(v) =: c(va(u), va(u), va(v))
+$
+is a trilinear form.
+
+We then discretize time using one of the methods we have already seen.
+
+Using BE and LBB spaces as before we get that this systems is stable in both time and velocity,
+however we need to solve a non-linear system at each step.
+
+$
+  mat(
+    A + 1/(Delta t) M + C(va(u)^(n+1)), B^T;
+    B, 0
+  )
+  vec(va(u)^(n+1), va(p)^(n+1)) = vec(va(F)^(n + 1), va(0))
+$

@@ -15,3 +15,9 @@
 
 #let bigO = math.op($cal(O)$)
 #let littleO = math.op($cal(o)$)
+
+#let cases(..args) = math.cases(
+  ..args.pos().map(math.display),
+  ..args.named(),
+)
+

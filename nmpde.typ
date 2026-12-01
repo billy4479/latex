@@ -1788,3 +1788,65 @@ $
   )
   vec(va(u)^(n+1), va(p)^(n+1)) = vec(va(F)^(n + 1), va(0))
 $
+
+This is very expensive: indeed we can choose an approximation of $C$ which only depends on $va(u)^n$
+so this is fully explicit and we don't require a non-linear solve.
+
+With a slight abuse of notation, this gives in the first term of the matrix a matrix $C$ which is
+defined as
+$
+  C := A + 1/(Delta t) M + tilde(C)
+$
+Note that this is SPD only if the approximation we chose $tilde(C)$ is also SPD.
+
+This, by Gaussian elimination, gives us
+$
+  (B C^(-1) B^T) va(p)^(n+1) = B C^(-1) va(F)^(n + 1) - va(G)
+$
+or in short
+$
+  R va(p)^(n + 1) = va(H)^(n + 1)
+$
+
+To solve this system we use the following facts:
+#lemma[
+  We can produce a block-wise LU factorization of this system as
+  $
+    underbrace(mat(C, B^T; B, 0), S)
+    = underbrace(mat(I, 0; B C^(-1)), L)
+    underbrace(mat(C, B^T; 0, -B C^(-1) B^T), U)
+  $
+]
+
+We can show that both $L$ and $U$ are optimal preconditioners for solving the system in $S$. However
+the issue is that they both include $C^(-1)$ which is illegal to compute.
+
+We instead approximate them:
+$
+  hat(L) = mat(hat(C), 0; 0, -hat(R)) wide
+  hat(U) = mat(hat(C), B^T; 0, -hat(R))
+$
+where $hat(C)$ and $hat(R)$ are proper approximations of $C$ and $R$, given by either domain
+decomposition or multigrid.
+
+Another preconditioner we can use is
+$
+  P = mat(C, 0; B, -hat(R)) mat(I, D^(-1) B^T; 0, I) wide "where" quad cases(
+    delim: #none,
+    hat(R) = B
+    D^(-1) B^T, "and" D "is diagonal"
+  )
+$
+
+= Domain decomposition
+
+Start with an elliptic PDE
+$
+  cases(
+    L u = f wide & "in" Omega,
+    + "B.C.s"
+  )
+$
+
+The idea is that we want to split the domain in $n$ independent regions so that the computation can
+be split across $n$ processors in parallel.

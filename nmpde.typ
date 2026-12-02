@@ -1850,3 +1850,60 @@ $
 
 The idea is that we want to split the domain in $n$ independent regions so that the computation can
 be split across $n$ processors in parallel.
+
+== Neumann-Neumann Method
+
+This method assumes non-overlapping subdomains, with boundary $Gamma$ between them. We assume that
+the value of the solution is know on $Gamma$.
+
+$
+  "(D)" wide cases(
+    L u_i^(k + 1) = f wide & "in" Omega_i\, i = 1\, 2,
+    u_i^(k+1) = lambda^((k)) wide & "on" Gamma,
+    + "B.C." wide & "on" partial Omega_i without Gamma
+  )
+$
+
+This could lead to the derivative of the solutions in the two domains to be non continuous. We can
+then add a new problem on $psi$.
+$
+  "(N)" wide cases(
+    L psi^(k+1)_i = 0 wide & i = 1\, 2,
+    pdv(psi^(k+1)_i, n) = pdv(u_i^(k+1), n) - pdv(u_2^(k+1), n) wide & "on" Gamma,
+    psi_i^(k+1) = 0 wide & "on" partial Omega without Gamma
+  )
+$
+and
+$
+  lambda^(k+1) = lambda^(k)
+  - theta (sigma_1 evaluated(psi_1^(k+1))_Gamma - sigma_2 evaluated(psi_2^(k+1))_Gamma
+$
+where $theta$ is an accumulation parameter and $sigma_1, sigma_2$ are strictly positive weights.
+
+This gives that we can solve first all the (D) problems in parallel, then solve all the (N) problems
+in parallel, then apply the algebraic update on $lambda$ and repeat. This is massively easily
+parallelize.
+
+=== Finite elements
+
+
+
+== Robin-Robin Method
+
+$
+  cases(
+    L u_1^(k + 1) = f wide & "in" Omega_1,
+    pdv(u_1^(k+1), n) - gamma_1 u_1^(k+1) = pdv(u_2^(k), n) - gamma_1 u_2^(k) wide & "on" Gamma,
+    + "B.C." wide & "on" partial Omega_1 without Gamma
+  )
+$
+$
+  cases(
+    L u_2^(k + 1) = f wide & "in" Omega_2,
+    pdv(u_2^(k+1), n) - gamma_2 u_2^(k+1) = pdv(u_1^(k+1), n) - gamma_2 u_1^(k+1) wide & "on" Gamma,
+    + "B.C." wide & "on" partial Omega_2 without Gamma
+  )
+$
+
+Note that here the updates do not guarantee continuity of the solution.
+
